@@ -1,0 +1,144 @@
+/* Sugarland Theaters – Responsive Seat Booking Prototype */
+:root{
+  --bg:#0f1221;
+  --panel:#171a2e;
+  --panel-2:#13162a;
+  --text:#e8ecff;
+  --muted:#a4add6;
+  --primary:#5b8cff;
+  --primary-strong:#3b6fff;
+  --accent:#22c55e;
+  --danger:#ef4444;
+  --seat:#1e2a78;
+  --seat-border:#2f3c93;
+  --seat-selected:#22c55e;
+  --seat-occupied:#8b95c9;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:"Inter", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  background:radial-gradient(1200px 600px at 50% -10%, #1b2050 0%, var(--bg) 60%) fixed;
+  color:var(--text);
+}
+
+/* Header */
+.app-header{
+  position:sticky; top:0; z-index:10;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 18px; background:linear-gradient(180deg, rgba(15,18,33,0.95) 0%, rgba(15,18,33,0.85) 100%);
+  backdrop-filter: blur(8px);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.brand{display:flex; gap:12px; align-items:center}
+.brand .logo{font-size:28px}
+.brand h1{font-size:18px; margin:0; letter-spacing:.2px}
+.brand .subtitle{margin:0; color:var(--muted); font-size:12px}
+
+.tablet-toolbar{display:none; gap:10px; align-items:center}
+.legend-inline{display:flex; gap:8px}
+.legend{font-size:12px; color:var(--muted)}
+.legend::before{content:""; display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; vertical-align:-1px; background:var(--seat)}
+.legend.selected::before{background:var(--seat-selected)}
+.legend.occupied::before{background:var(--seat-occupied)}
+
+/* Layout */
+.layout{
+  display:grid;
+  grid-template-columns: 1fr 320px;
+  gap:20px;
+  padding:18px; max-width:1200px; margin:0 auto;
+}
+
+.screen{
+  grid-column:1 / -1;
+  text-align:center;
+  color:var(--muted);
+  padding:10px; margin-bottom:2px;
+  border-top-left-radius:6px; border-top-right-radius:6px;
+  background:linear-gradient(180deg, #d8d9df 0%, #bfc2cb 100%);
+  color:#222;
+}
+
+/* Seat map container (desktop/tablet) */
+.seat-map{
+  background:linear-gradient(180deg, var(--panel) 0%, var(--panel-2) 100%);
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:14px; padding:18px; box-shadow:var(--shadow);
+}
+
+/* Sectors grid visually similar to provided image: 3 columns x 3 rows with gaps */
+.sectors{
+  display:grid; grid-template-columns: repeat(3, 1fr); gap:16px 28px;
+}
+.sector{background:#10142a; border:1px solid rgba(255,255,255,.06); border-radius:10px; padding:12px}
+.sector-title{margin:0 0 8px; font-weight:600; color:var(--muted); font-size:12px}
+
+/* Seat grid */
+.seats{display:grid; gap:6px}
+.seat{
+  width:18px; height:18px; border-radius:4px;
+  background:linear-gradient(180deg, #1e2a78 0%, #162062 100%);
+  border:1px solid var(--seat-border);
+  cursor:pointer; position:relative;
+}
+.seat:hover{outline:2px solid rgba(91,140,255,.35)}
+.seat.selected{background:linear-gradient(180deg, #22c55e 0%, #1ba34d 100%); border-color:#0c8f3d}
+.seat.occupied{background:linear-gradient(180deg, #8b95c9 0%, #6e78ad 100%); border-color:#5f689e; cursor:not-allowed}
+.seat:focus-visible{outline:2px solid var(--primary); outline-offset:1px}
+
+/* Sidebar */
+.sidebar{background:linear-gradient(180deg, var(--panel) 0%, var(--panel-2) 100%); border:1px solid rgba(255,255,255,.06); border-radius:14px; padding:16px; box-shadow:var(--shadow); position:sticky; top:82px; height:fit-content}
+.sidebar h2{margin:0 0 10px}
+.summary{min-height:48px; font-size:14px; color:var(--muted)}
+.badge{display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:8px; background:var(--seat)}
+.badge.selected{background:var(--seat-selected)}
+.badge.occupied{background:var(--seat-occupied)}
+.sidebar-legend{margin-top:12px; display:grid; gap:6px; color:var(--muted); font-size:13px}
+
+/* Mobile sectors list */
+.mobile-sectors{display:none; gap:12px}
+.mobile-card{display:flex; justify-content:space-between; align-items:center; padding:14px; background:linear-gradient(180deg, var(--panel) 0%, var(--panel-2) 100%); border:1px solid rgba(255,255,255,.06); border-radius:12px; box-shadow:var(--shadow); cursor:pointer}
+.mobile-card h4{margin:0; font-size:14px}
+.mobile-card .meta{color:var(--muted); font-size:12px}
+
+/* Buttons */
+.btn{border:none; background:var(--primary); color:white; padding:10px 14px; border-radius:8px; cursor:pointer; font-weight:600; letter-spacing:.2px}
+.btn.primary{background:linear-gradient(180deg, var(--primary) 0%, var(--primary-strong) 100%)}
+.btn.ghost{background:transparent; border:1px solid rgba(255,255,255,.18); color:var(--text)}
+.btn.sm{padding:8px 12px; font-size:14px}
+.icon-btn{border:none; background:transparent; color:var(--text); font-size:18px; cursor:pointer}
+
+.cta{display:flex; gap:10px; margin-top:12px}
+
+/* Mobile sticky footer */
+.mobile-footer{position:sticky; bottom:0; left:0; right:0; display:none; align-items:center; justify-content:space-between; padding:12px 16px; background:linear-gradient(180deg, rgba(15,18,33,.85) 0%, rgba(15,18,33,.95) 100%); border-top:1px solid rgba(255,255,255,.06); backdrop-filter: blur(8px)}
+
+/* Overlay for mobile drill in */
+.overlay[hidden]{display:none}
+.overlay{position:fixed; inset:0; background:rgba(4,6,14,.7); display:flex; align-items:flex-end}
+.overlay-content{background:linear-gradient(180deg, var(--panel) 0%, var(--panel-2) 100%); border-top-left-radius:18px; border-top-right-radius:18px; width:100%; max-height:92vh; padding:14px 14px 18px; box-shadow:var(--shadow)}
+.overlay-header{display:flex; justify-content:space-between; align-items:center; gap:8px}
+.overlay-grid{margin-top:10px; background:#0f1330; padding:14px; border-radius:12px; border:1px solid rgba(255,255,255,.06); display:grid; gap:8px; justify-content:center}
+.overlay-legend{margin-top:10px; display:flex; gap:12px; color:var(--muted); font-size:12px}
+
+/* Tablet responsiveness */
+@media (max-width: 1023px){
+  .layout{grid-template-columns:1fr; max-width:900px}
+  .sidebar{display:none}
+  .tablet-toolbar{display:flex}
+  /* increase seat size */
+  .seat{width:22px; height:22px}
+  .sectors{gap:16px 22px}
+}
+
+/* Mobile responsiveness */
+@media (max-width: 599px){
+  .screen{margin-bottom:6px}
+  .seat-map{display:none}
+  .mobile-sectors{display:grid}
+  .mobile-footer{display:flex}
+  .layout{padding:12px}
+}

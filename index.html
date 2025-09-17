@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sugarland Theaters – Responsive Seat Booking Prototype</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="logo">🎬</span>
+      <div>
+        <h1>Sugarland Theaters</h1>
+        <p class="subtitle">Book seats easily across devices</p>
+      </div>
+    </div>
+
+    <!-- Tablet toolbar (hidden on desktop/mobile via CSS)-->
+    <div class="tablet-toolbar" aria-hidden="true">
+      <button class="btn ghost" id="btnResetTablet" title="Clear selected">Reset</button>
+      <div class="legend-inline" aria-hidden="true">
+        <span class="legend available">Available</span>
+        <span class="legend selected">Selected</span>
+        <span class="legend occupied">Occupied</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="screen" aria-label="Screen">Screen</section>
+
+    <!-- Desktop/Tablet full seating container -->
+    <section id="seatMap" class="seat-map" aria-label="Seating map" role="grid" aria-rowcount="0" aria-colcount="0">
+      <!-- JS generates sectors and seats here for desktop/tablet -->
+    </section>
+
+    <!-- Mobile sector drill-in list -->
+    <section id="mobileSectors" class="mobile-sectors" aria-label="Sectors">
+      <!-- JS injects tappable sector cards for mobile view -->
+    </section>
+
+    <!-- Details sidebar (desktop only) -->
+    <aside class="sidebar" aria-labelledby="summaryTitle">
+      <h2 id="summaryTitle">Your Selection</h2>
+      <div class="summary" id="summaryList" aria-live="polite"></div>
+      <div class="cta">
+        <button id="btnReset" class="btn ghost">Clear</button>
+        <button id="btnProceed" class="btn primary">Proceed</button>
+      </div>
+
+      <div class="sidebar-legend">
+        <div><span class="badge available"></span> Available</div>
+        <div><span class="badge selected"></span> Selected</div>
+        <div><span class="badge occupied"></span> Occupied</div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Mobile sticky footer controls -->
+  <footer class="mobile-footer" aria-live="polite">
+    <div>
+      <strong id="mobileSelectedCount">0</strong> selected
+    </div>
+    <div class="actions">
+      <button id="btnMobileReset" class="btn ghost sm">Clear</button>
+      <button id="btnMobileProceed" class="btn primary sm">Proceed</button>
+    </div>
+  </footer>
+
+  <!-- Sector drill-in overlay for mobile -->
+  <div id="sectorOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="overlayTitle" hidden>
+    <div class="overlay-content">
+      <div class="overlay-header">
+        <h3 id="overlayTitle">Sector</h3>
+        <button id="overlayClose" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+      <div id="overlaySeatGrid" class="overlay-grid" role="grid"></div>
+      <div class="overlay-legend">
+        <span class="legend available">Available</span>
+        <span class="legend selected">Selected</span>
+        <span class="legend occupied">Occupied</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
